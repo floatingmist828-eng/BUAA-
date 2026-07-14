@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Untitled-1.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<hr>
+<h1 id="%F0%9F%93%9A-%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86%E7%82%B9%E6%95%B4%E7%90%86">📚 核心知识点整理</h1>
+<h2 id="%E7%AC%AC%E4%B8%80%E9%83%A8%E5%88%86%E6%95%B0%E6%8D%AE%E4%B8%8E%E5%85%B3%E8%81%94%E8%A7%84%E5%88%99%E6%8C%96%E6%8E%98-data--association-rule-mining">第一部分：数据与关联规则挖掘 (Data &amp; Association Rule Mining)</h2>
+<p>这一部分的核心是用概率描述事物同时发生的可能性及条件概率。</p>
+<ol>
+<li>
+<p><strong>基本定义</strong></p>
+<ul>
+<li><strong>项集 (Itemset)</strong>：一个或多个项的集合（如 <code>{牛奶, 面包}</code>）。</li>
+<li><strong>支持度计数 (Support Count)</strong>：$\sigma(X)$，项集 $X$ 在总记录中出现的次数。</li>
+<li><strong>频繁项集 (Frequent Itemset)</strong>：支持度大于阈值 <code>minsup</code> 的项集。</li>
+</ul>
+</li>
+<li>
+<p><strong>核心指标 (计算必考)</strong></p>
+<ul>
+<li><strong>支持度 (Support)</strong>：描述 $X$ 和 $Y$ 同时发生的概率。
+$$Support(X \to Y) = P(X \cup Y) = \frac{\sigma(X \cup Y)}{N_{total}}$$</li>
+<li><strong>$\color{red}{置信度 (Confidence)}$</strong>：描述在 $X$ 发生的前提下， $Y$ 发生的条件概率。
+$$Confidence(X \to Y) = P(Y|X) = \frac{P(X \cup Y)}{P(X)} = \frac{\sigma(X \cup Y)}{\sigma(X)}$$</li>
+<li><strong>强关联规则</strong>：同时满足最小支持度和最小置信度阈值。</li>
+</ul>
+</li>
+<li>
+<p><strong>局限性</strong></p>
+<ul>
+<li><strong>$\color{red}{关联 \neq 因果}$</strong>：关联规则只反映数据的共现（相关性），不代表因果关系（如“啤酒与尿布”是共现，非因果）。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="%E7%AC%AC%E4%BA%8C%E9%83%A8%E5%88%86%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%88%86%E7%B1%BB-bayesian-classification">第二部分：贝叶斯分类 (Bayesian Classification)</h2>
+<p>利用贝叶斯公式进行分类（判别模型），常见应用为垃圾邮件分类。</p>
+<ol>
+<li>
+<p><strong>模型基础</strong></p>
+<ul>
+<li>目标：给定特征 $x$，求类别 $y$ 的概率 $P(y|x)$。</li>
+<li>公式：$P(y|x) \propto P(y) \cdot P(x|y)$ （后验 $\propto$ 先验 $\times$ 似然）。</li>
+</ul>
+</li>
+<li>
+<p><strong>$\color{red}{朴素贝叶斯假设 (Naive Bayes Assumption)}$</strong></p>
+<ul>
+<li>假设特征之间<strong>相互独立</strong>（Independent）。</li>
+<li>即：$P(x_1, x_2, ..., x_n | y) = \prod_{i=1}^n P(x_i | y)$。</li>
+</ul>
+</li>
+<li>
+<p><strong>过拟合与零概率问题</strong></p>
+<ul>
+<li>问题：如果某个词在训练集中未出现，导致 $P(x_i|y)=0$，连乘后整体概率为0。</li>
+<li><strong>$\color{red}{解决方法：拉普拉斯平滑 (Laplace Smoothing)}$</strong>
+$$P(x_i | y) = \frac{N_{yi} + k}{N_y + k|V|}$$
+<ul>
+<li>$N_{yi}$：词 $x_i$ 在类别 $y$ 中出现的次数。</li>
+<li>$N_y$：类别 $y$ 的总词数。</li>
+<li>$k$：平滑系数（通常取1）。</li>
+<li><strong>$|V|$</strong>：<strong>词汇表的大小</strong>（特征的总类别数，分母加它是为了归一化）。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="%E7%AC%AC%E4%B8%89%E9%83%A8%E5%88%86%E4%BB%8E%E7%9B%B8%E5%85%B3%E6%80%A7%E5%88%B0%E5%9B%A0%E6%9E%9C%E6%80%A7-causality">第三部分：从相关性到因果性 (Causality)</h2>
+<p>解决统计相关性无法解释因果的问题。</p>
+<ol>
+<li>
+<p><strong>$\color{red}{辛普森悖论 (Simpson's Paradox)}$</strong></p>
+<ul>
+<li><strong>现象</strong>：在分组比较中占优势的一方，在总评中有时反而是失势的一方。</li>
+<li><strong>原因</strong>：存在<strong>混杂因素 (Confounder)</strong>（如录取率案例中的“专业难度”，结石案例中的“结石大小”）。</li>
+</ul>
+</li>
+<li>
+<p><strong>因果阶梯 (Pearl's Ladder)</strong></p>
+<ul>
+<li>第一层：<strong>相关性 (Association)</strong> —— 观察 $P(y|x)$。</li>
+<li>第二层：<strong>干预 (Intervention)</strong> —— 行动 $P(y|do(x))$。</li>
+<li>第三层：<strong>反事实 (Counterfactual)</strong> —— 想象（假如...会怎样）。</li>
+</ul>
+</li>
+<li>
+<p><strong>因果效应计算</strong></p>
+<ul>
+<li><strong>平均因果效应 (ACE)</strong>：
+$$ACE(X \to Y) = E[Y | do(X=1)] - E[Y | do(X=0)]$$</li>
+<li><strong>随机对照试验 (RCT)</strong>：因果推断的金标准，通过随机化消除混杂因素 $X \perp (Y_1, Y_0)$。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="%E7%AC%AC%E5%9B%9B%E9%83%A8%E5%88%86%E6%A6%82%E7%8E%87%E5%9C%A8%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8-language-models">第四部分：概率在语言模型中的应用 (Language Models)</h2>
+<p>核心是从统计角度预测序列概率，从 N-gram 演进到 LLM。</p>
+<ol>
+<li>
+<p><strong>N-gram 语言模型</strong></p>
+<ul>
+<li>目标：计算句子概率 $P(S) = P(w_1, w_2, ..., w_m)$。</li>
+<li><strong>$\color{red}{马尔可夫假设 (Markov Assumption)}$</strong>：
+<ul>
+<li>一个词出现的概率只与它前面 $n-1$ 个词有关。</li>
+</ul>
+</li>
+<li><strong>Bi-gram (2-gram)</strong>：只看前1个词。
+$$P(S) \approx \prod_{i=1}^{m+1} P(w_i | w_{i-1})$$
+<em>(注：需增加 <code>&lt;BOS&gt;</code> 开始标记和 <code>&lt;EOS&gt;</code> 结束标记)</em></li>
+</ul>
+</li>
+<li>
+<p><strong>参数估计与平滑 (重点)</strong></p>
+<ul>
+<li><strong>最大似然估计 (MLE)</strong>：$P(w_i|w_{i-1}) = \frac{Count(w_{i-1}, w_i)}{Count(w_{i-1})}$。</li>
+<li><strong>数据稀疏 (Data Sparsity)</strong>：未见过的 N-gram 概率为0。</li>
+<li><strong>$\color{red}{加1平滑 (Add-1 Smoothing)}$</strong>：
+$$P_{smooth}(w_i | w_{i-1}) = \frac{Count(w_{i-1}, w_i) + 1}{Count(w_{i-1}) + |V|}$$
+<ul>
+<li>注意：分母必须加上<strong>词汇表大小 $|V|$</strong>，以保证 $\sum P = 1$。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>语言模型的发展 (Evolution)</strong></p>
+<ul>
+<li><strong>N-gram 的缺陷</strong>：
+<ol>
+<li>数据稀疏/维度灾难。</li>
+<li><strong>$\color{red}{缺乏语义相似性}$</strong>：One-hot 编码是正交的，无法表示 &quot;cat&quot; 和 &quot;dog&quot; 的相似性。</li>
+</ol>
+</li>
+<li><strong>神经网络语言模型 (NNLM/Word2Vec)</strong>：
+<ul>
+<li>引入<strong>分布式表示 (Distributed Representation / Embedding)</strong>，将词映射到连续向量空间，解决语义相似性问题。</li>
+</ul>
+</li>
+<li><strong>Transformer &amp; LLM</strong>：
+<ul>
+<li>利用 Self-Attention 机制处理长距离依赖，BERT/GPT 是当前主流。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h1 id="%F0%9F%93%9D-%E8%80%83%E5%89%8D%E5%BF%85%E7%BB%83%E4%B8%89%E9%81%93%E9%A2%98-%E5%90%AB%E7%AD%94%E6%A1%88">📝 考前必练三道题 (含答案)</h1>
+<h3 id="%E4%BE%8B%E9%A2%98-1%E5%85%B3%E8%81%94%E8%A7%84%E5%88%99%E4%B8%8E%E6%9D%A1%E4%BB%B6%E6%A6%82%E7%8E%87%E8%AE%A1%E7%AE%97">例题 1：关联规则与条件概率计算</h3>
+<p><strong>题目：</strong>
+在一个超市的购物数据中，共有 1000 条交易记录。</p>
+<ul>
+<li>购买了“牛奶”的记录有 400 条。</li>
+<li>购买了“面包”的记录有 300 条。</li>
+<li>同时购买了“牛奶”和“面包”的记录有 200 条。
+请计算：</li>
+</ul>
+<ol>
+<li>规则 <code>{牛奶} -&gt; {面包}</code> 的<strong>支持度 (Support)</strong>。</li>
+<li>规则 <code>{牛奶} -&gt; {面包}</code> 的<strong>置信度 (Confidence)</strong>。</li>
+<li>如果最小置信度阈值为 60%，这条规则是强关联规则吗？</li>
+</ol>
+<p><strong>答案：</strong></p>
+<ol>
+<li><strong>支持度</strong>：$P(\text{牛奶} \cup \text{面包}) = \frac{200}{1000} = \mathbf{0.2}$。</li>
+<li><strong>置信度</strong>：
+$$Confidence(\text{牛奶} \to \text{面包}) = P(\text{面包}|\text{牛奶}) = \frac{P(\text{牛奶} \cup \text{面包})}{P(\text{牛奶})} = \frac{0.2}{0.4} = \mathbf{0.5} \text{ (或 50%)}$$</li>
+<li><strong>判断</strong>：因为 $50% &lt; 60%$，所以<strong>不是</strong>强关联规则。</li>
+</ol>
+<hr>
+<h3 id="%E4%BE%8B%E9%A2%98-2bi-gram-%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%B9%B3%E6%BB%91%E8%AE%A1%E7%AE%97-%E9%87%8D%E7%82%B9">例题 2：Bi-gram 模型与平滑计算 (重点)</h3>
+<p><strong>题目：</strong>
+假设我们有一个微型语料库，仅包含以下两个句子（已分词）：</p>
+<ol>
+<li><code>&lt;BOS&gt; John read book &lt;EOS&gt;</code></li>
+<li><code>&lt;BOS&gt; Mary read book &lt;EOS&gt;</code></li>
+</ol>
+<p>词汇表 $V = { \text{John, Mary, read, book} }$ (不含标记符，即 $|V|=4$)。
+请使用 <strong>Bi-gram 模型</strong> 和 <strong>加1平滑 (Add-1 Smoothing)</strong> 计算新句子 <code>S = &lt;BOS&gt; John read &lt;EOS&gt;</code> 的概率。</p>
+<p><strong>答案：</strong></p>
+<ol>
+<li>
+<p><strong>分解句子概率</strong>：
+$P(S) \approx P(\text{John}|&lt;\text{BOS}&gt;) \times P(\text{read}|\text{John}) \times P(&lt;\text{EOS}&gt;|\text{read})$</p>
+</li>
+<li>
+<p><strong>计算各部分概率 (使用公式 $\frac{C(w_{i-1}w_i)+1}{C(w_{i-1})+|V|}$)</strong>：</p>
+<ul>
+<li>$|V| = 4$。</li>
+<li><strong>$P(\text{John}|&lt;\text{BOS}&gt;)$</strong>:
+<ul>
+<li>$C(&lt;\text{BOS}&gt;, \text{John}) = 1$ (句1)</li>
+<li>$C(&lt;\text{BOS}&gt;) = 2$ (共2句)</li>
+<li>$P = \frac{1+1}{2+4} = \frac{2}{6} = \frac{1}{3}$</li>
+</ul>
+</li>
+<li><strong>$P(\text{read}|\text{John})$</strong>:
+<ul>
+<li>$C(\text{John}, \text{read}) = 1$</li>
+<li>$C(\text{John}) = 1$</li>
+<li>$P = \frac{1+1}{1+4} = \frac{2}{5}$</li>
+</ul>
+</li>
+<li><strong>$P(&lt;\text{EOS}&gt;|\text{read})$</strong>:
+<ul>
+<li>$C(\text{read}, &lt;\text{EOS}&gt;) = 0$ (训练集中 read 后面都是 book)</li>
+<li>$C(\text{read}) = 2$</li>
+<li>$P = \frac{0+1}{2+4} = \frac{1}{6}$</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>总概率</strong>：
+$P(S) = \frac{1}{3} \times \frac{2}{5} \times \frac{1}{6} = \frac{2}{90} = \mathbf{\frac{1}{45}}$</p>
+</li>
+</ol>
+<hr>
+<h3 id="%E4%BE%8B%E9%A2%98-3%E8%BE%9B%E6%99%AE%E6%A3%AE%E6%82%96%E8%AE%BA%E4%B8%8E%E5%9B%A0%E6%9E%9C%E6%8E%A8%E6%96%AD-%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97">例题 3：辛普森悖论与因果推断 (概念/计算)</h3>
+<p><strong>题目：</strong>
+在研究某药物对肾结石的疗效时，统计数据如下：</p>
+<ul>
+<li><strong>总体数据</strong>：药物B的治愈率 (83%) 高于药物A (78%)。</li>
+<li><strong>分组数据</strong>（按结石大小）：
+<ul>
+<li>小结石：药物A治愈率 (93%) &gt; 药物B (87%)</li>
+<li>大结石：药物A治愈率 (73%) &gt; 药物B (69%)</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>这种总体趋势与分组趋势相反的现象被称为什么？</li>
+<li>在这个案例中，“结石大小”扮演了什么角色？</li>
+<li>如果要做出正确的因果推断，应该依据总体数据还是分组数据？为什么？</li>
+</ol>
+<p><strong>答案：</strong></p>
+<ol>
+<li><strong>辛普森悖论 (Simpson's Paradox)</strong>。</li>
+<li><strong>混杂因素 (Confounder)</strong>。它既影响了医生对药物的选择（比如病情重的倾向于吃药A），又影响了治愈率。</li>
+<li>应该依据<strong>分组数据</strong>。
+<ul>
+<li><strong>原因</strong>：因为结石大小是一个混杂因素，我们需要通过分组（分层）来控制这个变量，消除其带来的偏差。在每一组中，药物A的效果都更好，说明药物A的<strong>因果效应</strong>实际上优于药物B。</li>
+</ul>
+</li>
+</ol>
+
+</body>
+</html>
